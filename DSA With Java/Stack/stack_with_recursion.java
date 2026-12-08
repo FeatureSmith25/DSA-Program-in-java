@@ -20,7 +20,7 @@ public class stack_with_recursion {
         if(st.size()==0){
             st.push(ele);
             return; 
-        }
+        }  
         int top=st.pop();
         pushatbottom(st, ele);
         st.push(top);
