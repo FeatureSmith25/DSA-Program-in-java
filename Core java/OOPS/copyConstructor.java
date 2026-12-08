@@ -1,25 +1,31 @@
-public class copyConstructor {
+class Student {
+    int id;
+    String name;
+
+    // Parameterized constructor
+    Student(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    // Copy constructor
+    Student(Student other) {
+        this.id = other.id;
+        this.name = other.name;
+    }
+
+    void display() {
+        System.out.println("ID: " + id + ", Name: " + name);
+    }
+
     public static void main(String[] args) {
-        Student original = new Student("Hardik", 22);
+        Student original = new Student(101, "Rahul");
         Student copy = new Student(original);
 
-        System.out.println("Original: " + original.name + ", " + original.age);
-        System.out.println("Copy: " + copy.name + ", " + copy.age);
-    }
-}
+        System.out.println("Original object:");
+        original.display();
 
-class Student {
-    String name;
-    int age;
-
-    Student(String name, int age) {
-        this.name = name;
-        this.age = age;
-    }
-
-    // Copy constructor: creates a new Student from another Student.
-    Student(Student other) {
-        this.name = other.name;
-        this.age = other.age;
+        System.out.println("Copied object:");
+        copy.display();
     }
 }
